@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Влюблённых</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #c2003a;
+            --bg-dark: #0d0d0d;
+            --text-light: #ffd6e0;
+            --accent: #ff6b9d;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(194, 0, 58, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Floating hearts */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 40px;
+            opacity: 0;
+            animation: floatHeart 25s infinite ease-in-out;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.4;
+            }
+            95% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(to bottom, 
+                rgba(13, 13, 13, 0.6) 0%, 
+                rgba(13, 13, 13, 0.3) 100%);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(194, 0, 58, 0.15);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 120px 40px 80px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 40px 80px;
+            min-height: 100vh;
+        }
+
+        #home::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: url('couple-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+        }
+
+        #home::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(to bottom, 
+                rgba(13, 13, 13, 0.3) 0%, 
+                rgba(13, 13, 13, 0.5) 70%, 
+                rgba(13, 13, 13, 0.75) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content h1.visible {
+            opacity: 0.98;
+            transform: translateY(0) scale(1);
+        }
+
+        .hero-subtitle {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 400;
+            color: var(--accent);
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-subtitle.visible {
+            opacity: 0.98;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Intro Message Section */
+        #intro-message {
+            min-height: auto;
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            
+        }
+
+        .intro-message-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+            line-height: 2.2;
+            color: var(--text-light);
+            padding: 60px 70px;
+            background: rgba(194, 0, 58, 0.12);
+            border-radius: 30px;
+            border: 2px solid rgba(194, 0, 58, 0.35);
+            backdrop-filter: blur(15px);
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-header h2 {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Heart Cards - Actual Heart Shape */
+        .hearts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+
+        .heart-card-container {
+            perspective: 1200px;
+            width: 300px;
+            height: 300px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .heart-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .heart-card-container:hover .heart-card {
+            transform: translateY(-10px);
+        }
+
+        .heart-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .heart-card-container:hover .heart-card.flipped {
+            transform: rotateY(180deg) translateY(-10px);
+        }
+
+        .heart-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CSS Heart Shape */
+        .heart-shape {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 10px 30px rgba(194, 0, 58, 0.4));
+            transition: all 0.3s ease;
+        }
+
+        .heart-card-container:hover .heart-shape {
+            filter: drop-shadow(0 15px 40px rgba(194, 0, 58, 0.6));
+            transform: scale(1.05);
+        }
+
+        .heart-shape::before,
+        .heart-shape::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 110px;
+            height: 176px;
+            border-radius: 110px 110px 0 0;
+            background: linear-gradient(135deg, rgba(194, 0, 58, 0.9), rgba(255, 107, 157, 0.8));
+        }
+
+        .heart-shape::before {
+            left: 55px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-shape::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .heart-content {
+            position: relative;
+            z-index: 10;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 400;
+            text-align: center;
+            padding: 45px 35px;
+            max-width: 180px;
+            line-height: 1.7;
+        }
+
+        .heart-front .heart-content {
+            font-size: 4rem;
+            padding: 0;
+        }
+
+        .heart-back {
+            transform: rotateY(180deg);
+        }
+
+        .heart-back .heart-shape {
+            filter: drop-shadow(0 10px 30px rgba(255, 107, 157, 0.5));
+        }
+
+        .heart-back .heart-shape::before,
+        .heart-back .heart-shape::after {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.95), rgba(194, 0, 58, 0.9));
+        }
+
+        /* Moments Section */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .moment-card {
+            background: linear-gradient(135deg, rgba(194, 0, 58, 0.12), rgba(255, 107, 157, 0.06));
+            border: 2px solid rgba(194, 0, 58, 0.4);
+            border-radius: 25px;
+            padding: 50px 40px;
+            transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .moment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(194, 0, 58, 0.15), transparent);
+            transition: left 0.7s;
+        }
+
+        .moment-card:hover::before {
+            left: 100%;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px rgba(194, 0, 58, 0.4);
+            background: linear-gradient(135deg, rgba(194, 0, 58, 0.18), rgba(255, 107, 157, 0.1));
+        }
+
+        .moment-title {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .moment-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-light);
+            flex-grow: 1;
+        }
+
+        /* Message Section */
+        #message {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 100px;
+        }
+
+        .final-message {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(194, 0, 58, 0.15), rgba(255, 107, 157, 0.1));
+            border: 3px solid var(--primary);
+            border-radius: 35px;
+            padding: 80px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            margin: 0 auto;
+        }
+
+        .final-message::before {
+            content: '❤';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            font-size: 20rem;
+            opacity: 0.04;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .final-message p {
+            font-size: 1.45rem;
+            line-height: 2.3;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .signature {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-style: italic;
+            margin-top: 60px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 40px auto;
+            border-radius: 2px;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            z-index: 100;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hearts-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 50px;
+            }
+
+            .moments-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 100px 20px 60px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            nav a {
+                font-size: 11px;
+            }
+            
+            .hearts-grid,
+            .moments-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .heart-card-container {
+                width: 240px;
+                height: 240px;
+            }
+
+            .heart-shape {
+                width: 180px;
+                height: 180px;
+            }
+
+            .heart-shape::before,
+            .heart-shape::after {
+                width: 90px;
+                height: 144px;
+            }
+
+            .heart-shape::before {
+                left: 45px;
+            }
+            
+            .final-message {
+                padding: 50px 35px;
+            }
+
+            .section-header {
+                margin-bottom: 60px;
+            }
+        }
+
+        /* Entrance animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#wishes">Послания</a></li>
+            <li><a href="#moments">Моменты</a></li>
+            <li><a href="#message">Письмо</a></li>
+        </ul>
+    </nav>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">↓</div>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Солнышко, с днём влюблённых!</h1>
+                <p class="hero-subtitle">дорогой муж!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Message Section -->
+    <section id="intro-message">
+        <div class="container">
+            <div class="intro-message-content fade-in">
+                <p>сегодня еще один повод напомнить тебе, как сильно я люблю тебя, и бесконечно ценю</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section id="wishes">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Мои послания тебе</h2>
+                <div class="decorative-line"></div>
+                <p>Нажми на сердечки, чтобы прочитать</p>
+            </div>
+            
+            <div class="hearts-grid">
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Ты самый прекрасный и родной человек</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Я люблю тебя бесконечно сильно</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Я верю в тебя, и всегда буду рядом!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Наши с тобой объятия - одно из лучших чувств</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Ты моя самая дорогая душа</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="heart-card-container fade-in" onclick="flipHeart(this)">
+                    <div class="heart-card">
+                        <div class="heart-face heart-front">
+                            <div class="heart-shape">
+                                <div class="heart-content">❤</div>
+                            </div>
+                        </div>
+                        <div class="heart-face heart-back">
+                            <div class="heart-shape">
+                                <div class="heart-content">Спасибо тебе за то, что ты рядом!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moments Section -->
+    <section id="moments">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Наши особенные моменты</h2>
+                <div class="decorative-line"></div>
+            </div>
+            
+            <div class="moments-grid">
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Первая встреча</div>
+                    <div class="moment-text">
+                        Помнишь, как всё началось? Я никогда не забуду тот момент, как мы с тобой встретились 08.05.2015
+                    </div>
+                </div>
+
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Наша роспись</div>
+                    <div class="moment-text">
+                        Самый романтичный день, спасибо тебе за него!
+                    </div>
+                </div>
+
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Вечера вдвоём</div>
+                    <div class="moment-text">
+                        За просмотром аниме, или просто разговариваем обо всем на свете)
+                    </div>
+                </div>
+
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Путешествия</div>
+                    <div class="moment-text">
+                        С тобой всегда очень весело и спокойно, моменты запоминаются на всю жизнь
+                    </div>
+                </div>
+
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Твои объятия</div>
+                    <div class="moment-text">
+                        Твои обнимашки - то, что я очень сииильно люблю!
+                    </div>
+                </div>
+
+                <div class="moment-card fade-in">
+                    <div class="moment-title">Наши мемы</div>
+                    <div class="moment-text">
+                        Хоть ты и называешь меня Дурындой, главное я не мышь теперь, надеюсь...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section id="message">
+        <div class="container">
+            <div class="final-message fade-in">
+                <p>
+                    Мой любимый, я хочу, чтобы ты всегда помнил, как сильно ты важен для меня.
+                </p>
+                <p>
+                    Спасибо тебе за то, что ты рядом, даже когда расстояние разделяет нас, а обстоятельства подставляют нам палки в колеса.
+                </p>
+                <p>
+                    Спасибо тебе за все, что ты делаешь для меня, для нас, за твою огромную поддержку и терпение когда я йожусь как ёж.
+                </p>
+                <p>
+                    С днем святого валентина, любовь моя! Ты - лучший муж!
+                </p>
+                <div class="decorative-line"></div>
+                <div class="signature">Твоя Санечка</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hero text animation on scroll - simple fade in
+        let hasAnimated = false;
+        
+        function checkHeroAnimation() {
+            const scrollPosition = window.scrollY;
+            
+            // Show text when user starts scrolling
+            if (!hasAnimated && scrollPosition > 100) {
+                document.querySelector('.hero-content h1').classList.add('visible');
+                document.querySelector('.hero-subtitle').classList.add('visible');
+                hasAnimated = true;
+            }
+        }
+
+        window.addEventListener('scroll', checkHeroAnimation);
+        
+        // Check on page load in case user refreshes mid-page
+        window.addEventListener('load', () => {
+            if (window.scrollY > 100) {
+                document.querySelector('.hero-content h1').classList.add('visible');
+                document.querySelector('.hero-subtitle').classList.add('visible');
+                hasAnimated = true;
+            }
+        });
+
+        // Create floating hearts
+        function createFloatingHeart() {
+            const container = document.getElementById('floatingHearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.animationDuration = (Math.random() * 10 + 20) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 25000);
+        }
+
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 1200);
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+
+        // Flip heart cards
+        function flipHeart(container) {
+            const card = container.querySelector('.heart-card');
+            card.classList.toggle('flipped');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Hide scroll indicator on scroll
+        window.addEventListener('scroll', () => {
+            const indicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                indicator.style.opacity = '0';
+            } else {
+                indicator.style.opacity = '0.6';
+            }
+        });
+    </script>
+</body>
+</html>
